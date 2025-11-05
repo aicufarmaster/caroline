@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미국 캐롤라인대학교 | AI 융합 미래자산경영 전공 (박운선 교수)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+        .hero-section {
+            /* AI와 자산(도시) 이미지를 연상시키는 새 이미지 */
+            background: linear-gradient(rgba(0, 45, 98, 0.85), rgba(0, 21, 46, 0.85)), url('https://placehold.co/1600x800/002D62/FFFFFF?text=AI+x+Real+Estate+Synergy');
+            background-size: cover;
+            background-position: center;
+        }
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 2.25rem; /* text-4xl */
+            letter-spacing: -0.05em;
+            color: #1e3a8a; /* text-blue-800 */
+            border-bottom: 4px solid #93c5fd; /* border-blue-300 */
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem; /* mb-6 */
+        }
+        .subsection-title {
+            font-weight: 700;
+            font-size: 1.5rem; /* text-2xl */
+            color: #1f2937; /* text-gray-800 */
+            margin-top: 1.5rem; /* mt-6 */
+            margin-bottom: 1rem; /* mb-4 */
+            border-left: 5px solid #3b82f6; /* border-blue-500 */
+            padding-left: 0.75rem; /* pl-3 */
+        }
+        .highlight-box {
+            background-color: #eff6ff; /* bg-blue-50 */
+            border: 1px solid #bfdbfe; /* border-blue-200 */
+            border-left-width: 4px;
+            border-left-color: #3b82f6; /* border-blue-500 */
+            padding: 1.5rem; /* p-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            margin-top: 1rem; /* mt-4 */
+        }
+        .persuasion-box {
+            background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%); /* bg-yellow-50 */
+            border: 1px solid #fde68a; /* border-yellow-200 */
+            border-right-width: 4px;
+            border-right-color: #f59e0b; /* border-yellow-500 */
+            padding: 1.5rem; /* p-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+        }
+        .feature-card {
+            background-color: white;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+            padding: 2rem; /* p-8 */
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+            transition: all 0.3s ease-in-out;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-2xl */
+        }
+        .feature-card-icon {
+            background-color: #dbeafe; /* bg-blue-100 */
+            color: #1e3a8a; /* text-blue-800 */
+            border-radius: 50%;
+            width: 4rem; /* w-16 */
+            height: 4rem; /* h-16 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 900;
+            margin-bottom: 1rem; /* mb-4 */
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+            padding: 1rem 1.5rem; /* p-4 md:p-6 */
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f9fafb; /* bg-gray-50 */
+            font-weight: 700;
+            color: #1e3a8a; /* text-blue-800 */
+            font-size: 0.875rem; /* text-sm */
+            text-transform: uppercase;
+        }
+        .recruitment-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Make cards equal height */
+        }
+        .recruitment-card-header {
+            background-color: #f9fafb;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .recruitment-card-content {
+            padding: 1.5rem; /* Increased padding */
+            flex-grow: 1; /* Allow content to grow */
+        }
+        .recruitment-card-content ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            margin-left: 1.25rem; /* pl-5 */
+            space-y: 0.5rem; /* space-y-2 */
+        }
+        .profile-list li {
+            position: relative;
+            padding-left: 1.75rem; /* pl-7 */
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        .profile-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #3b82f6; /* text-blue-500 */
+            font-weight: 900;
+        }
+        .cta-button {
+            display: inline-block;
+            font-weight: 700; /* font-bold */
+            padding: 0.75rem 2rem; /* py-3 px-8 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .cta-button-primary {
+            background-color: #2563eb; /* bg-blue-600 */
+            color: white;
+        }
+        .cta-button-primary:hover {
+            background-color: #1d4ed8; /* hover:bg-blue-700 */
+        }
+        .cta-button-secondary {
+            background-color: #10b981; /* bg-green-500 */
+            color: white;
+        }
+        .cta-button-secondary:hover {
+            background-color: #059669; /* hover:bg-green-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-700 leading-relaxed">
+
+    <!-- Hero Section -->
+    <div class="hero-section text-white py-24 md:py-32 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter mb-4" style="font-family: 'Inter', sans-serif;">
+                미국 캐롤라인대학교<br>AI 융합 미래자산경영 전공
+            </h1>
+            <p class="text-2xl md:text-3xl font-light mb-8">국내 1호 부동산 경제학 박사 박운선 교수와 AI-PBL 전문가 정진혁 교수의 만남</p>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">
+                부동산, 디지털 자산, AI를 동시에 정복하여<br>시장을 선도할 '차세대 자산 전략가'를 양성합니다.
+            </p>
+            <a href="#contact" class="mt-10 inline-block bg-white text-blue-800 font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-gray-200 transition-colors text-lg">
+                지금 박운선 교수에게 입학 문의 &rarr;
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="max-w-6xl mx-auto p-4 md:p-8 -mt-16">
+
+        <!-- Section 1: The "Why" - Persuasion -->
+        <section class="bg-white rounded-xl shadow-2xl p-6 md:p-12 mb-10 border-t-8 border-yellow-500">
+            <h2 class="section-title" style="color: #ca8a04; border-color: #fde68a;">[미래 인재의 조건] 왜 'AI 융합'인가?</h2>
+            
+            <h3 class="subsection-title" style="border-color: #f59e0b;">시장의 '룰'이 바뀌고 있습니다.</h3>
+            <p>부동산 시장은 AI, 빅데이터, 프롭테크(PropTech)의 도입으로 근본적인 변화를 맞이했습니다. 전통적인 방식의 자산 관리는 더 이상 유효하지 않습니다.</p>
+            <p class="mt-4">AI를 모르는 부동산 전문가는 시장에서 도태될 것이며, 부동산 도메인 지식이 없는 AI 전문가는 핵심 가치를 만들어낼 수 없습니다. <strong>미래는 이 둘을 모두 이해하는 '융합형 인재'의 것입니다.</strong></p>
+
+            <div class="persuasion-box mt-6">
+                <h4 class="font-bold text-xl text-yellow-700 mb-2">당신에게는 이런 기회가 없었습니까?</h4>
+                <ul class="list-disc list-inside text-gray-800 space-y-2">
+                    <li>부동산(자산)을 배우고 싶지만, AI 기술 트렌드도 놓치고 싶지 않으셨나요?</li>
+                    <li>AI를 배우고 싶지만, 코딩과 수학이 아니라 '경영/활용'에 집중하고 싶으셨나요?</li>
+                    <li>부동산과 AI를 따로따로 배우는 것이 아니라, <strong>'AI로 부동산 시뮬레이션'</strong>을 하는 실전 융합 교육을 원하셨나요?</li>
+                </ul>
+                <p class="font-bold text-lg text-gray-900 mt-4">
+                    캐롤라인대학교 'AI 융합 미래자산경영 전공'은 이 모든 것을 해결하는 국내 유일의 독보적인 커리큘럼을 제공합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: The Synergy -->
+        <section class="bg-gray-50 rounded-xl shadow-lg p-6 md:p-12 mb-10">
+            <h2 class="section-title">두 개의 전문 분야를 한 번에: The Ultimate Synergy</h2>
+            <p class="text-center text-lg -mt-4 mb-8">본 전공은 두 명의 전문 교수가 이끄는 두 개의 핵심 축을 융합하여 시너지를 극대화합니다.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Domain Expertise -->
+                <div class="feature-card border-t-4 border-blue-500">
+                    <div class="feature-card-icon">1</div>
+                    <h4 class="font-bold text-2xl text-blue-800 mb-3">Domain (자산 전문성)</h4>
+                    <p class="font-semibold text-lg text-gray-700 mb-4">By. 박운선 교수 (미래자산경영)</p>
+                    <p class="mb-4">국내 1호 부동산 경제학 박사에게 배우는 자산 시장의 깊이 있는 통찰력</p>
+                    <ul class="space-y-2 font-medium">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> ESG 부동산 경제학</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 프롭테크(PropTech)와 빅데이터</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 디지털 자산 (STO, RWA)</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 미래자산가치 평가론</li>
+                    </ul>
+                </div>
+                <!-- AI Tools -->
+                <div class="feature-card border-t-4 border-green-500">
+                    <div class="feature-card-icon" style="background-color: #dcfce7; color: #15803d;">2</div>
+                    <h4 class="font-bold text-2xl text-green-800 mb-3">Tools (AI 활용력)</h4>
+                    <p class="font-semibold text-lg text-gray-700 mb-4">By. 정진혁 교수 (AI 융합 비즈니스)</p>
+                    <p class="mb-4">AI-PBL 전문가에게 배우는 코딩 없는 실전 AI 비즈니스 활용법</p>
+                    <ul class="space-y-2 font-medium">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI 리터러시 (챗GPT 활용)</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI 글로벌 비즈니스 트렌드</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI-PBL (프로젝트 기반 학습)</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI 활용 연구방법론</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Synergy Result -->
+            <div class="mt-10 p-8 bg-gradient-to-r from-blue-700 to-blue-900 text-white rounded-xl shadow-2xl text-center">
+                <h3 class="text-3xl font-black mb-4" style="font-family: 'Inter', sans-serif;">[SYNERGY]</h3>
+                <p class="text-2xl font-semibold text-blue-100">
+                    AI로 부동산 데이터를 분석하고, AI로 미래 자산가치를 시뮬레이션하며,<br>
+                    <span class="text-yellow-300">AI를 활용해 프롭테크 사업 계획을 완성하는<br>
+                    '대체 불가능한 전문가'</span>로 성장합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: The Mentors (Professors) -->
+        <section class="bg-white rounded-xl shadow-2xl p-6 md:p-12 mb-10">
+            <h2 class="section-title">당신을 이끌 두 명의 전문 교수진</h2>
+            
+            <!-- Professor Park Woon-sun (Main) -->
+            <h3 class="subsection-title">미래자산경영 주임교수: 박운선 (ESG 공간 자산 전략가)</h3>
+            <div class="bg-white rounded-xl shadow-xl p-6 overflow-hidden mt-6 border-l-4 border-blue-500">
+                <div class="flex flex-col md:flex-row items-start gap-6">
+                    <div class="flex-shrink-0 text-center md:w-1/3">
+                        <img src="https://placehold.co/250x250/EFF6FF/1E3A8A?text=Prof.Park" alt="박운선 교수" class="rounded-full shadow-lg border-4 border-white mx-auto">
+                        <h4 class="font-bold text-2xl text-blue-800 mt-4">박운선 교수</h4>
+                        <p class="text-blue-600 font-semibold">미래자산경영 전공 주임교수</p>
+                        <p class="text-sm mt-2 italic">"ESG 부동산 경제학의 저자로서, 미래 부동산자산, 금융자산, 문화자산, 디지털자산 분야에 지속가능성과 가치 창출을 위한 혁신적 패러다임을 제시하며 부동산 시장의 새로운 방향을 선도하는 전문가입니다."</p>
+                    </div>
+                    <div class="flex-1 md:w-2/3">
+                        <blockquote class="relative p-4 border-l-4 border-gray-300 bg-gray-50 rounded-r-lg text-gray-800 text-sm">
+                            <h4 class="font-bold text-base text-blue-800 mb-3">주요 학력 및 경력</h4>
+                            <ul class="profile-list text-xs space-y-1">
+                                <li><strong>現) 캐롤라인대학교(미국) 미래자산경영전공 교수 (학사/석사/박사)</strong></li>
+                                <li>現) 한성대학교 부동산대학원 겸임교수</li>
+                                <li>現) 국토부동산연구원 원장</li>
+                                <li><strong>한성대학교 대학원 부동산경제학 박사 (국내1호)</strong></li>
+                                <li>청주대학교 대학원 경제학 박사</li>
+                                <li>前) 단국대학교 정책경영대학원 자산관리학과(석사과정) 주임교수</li>
+                            </ul>
+                        </blockquote>
+                        <blockquote class="relative p-4 border-l-4 border-gray-300 bg-gray-50 rounded-r-lg text-gray-800 text-sm mt-4">
+                            <h4 class="font-bold text-base text-blue-800 mb-3">주요 저서</h4>
+                            <ul class="profile-list text-xs space-y-1">
+                                <li>《ESG 부동산 경제학》</li>
+                                <li>《디지털자산과 부동산금융론》</li>
+                                <li>《ESG 공간자산 경제학》</li>
+                                <li>《부동산 자산관리론》</li>
+                            </ul>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professor Chung Jin-hyuk (Synergy) -->
+            <h3 class="subsection-title mt-12">AI 융합 전임교수: 정진혁 (AI 융합 비즈니스 전문가)</h3>
+            <div class="bg-white rounded-xl shadow-xl p-6 overflow-hidden mt-6 border-l-4 border-green-500">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex-shrink-0">
+                        <img src="https://placehold.co/200x200/EFF6FF/1E3A8A?text=Prof.Jeong" alt="정진혁 교수" class="rounded-full shadow-lg border-4 border-white">
+                    </div>
+                    <div class="flex-1">
+                        <blockquote class="relative p-4 border-l-4 border-gray-300 bg-gray-50 rounded-r-lg italic text-gray-800 text-sm">
+                            <p class="mb-3">"정진혁 교수는 AI 리터러시의 대중화를 선도하는 교육자이자 전문가입니다. 현재 <strong>숙명여자대학교</strong>와 <strong>캐롤라인대학교</strong>에서 AI 리터러시를 가르치며, 인공지능과 빅데이터를 융합한 <strong>PBL(프로젝트 기반 학습)</strong> 교육법으로 학습 혁신을 이끌고 있습니다."</p>
+                            <p>"『AI 시대의 비즈니스 전략』 등 다수의 저서를 통해 AI와 비즈니스의 실용적 접점을 제시했으며, 기업들의 AI 도입과 혁신 전략을 위한 구체적인 로드맵을 제공해 왔습니다."</p>
+                        </blockquote>
+                        <div class="mt-4 p-4 bg-green-50 rounded-lg">
+                            <p class="font-semibold text-green-900"><strong>담당:</strong> AI 활용 리터러시, AI-PBL, AI 글로벌 비즈니스 트랜드, AI 활용 연구방법론</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Fused Curriculum -->
+        <section class="bg-gray-50 rounded-xl shadow-lg p-6 md:p-12 mb-10">
+            <h2 class="section-title">AI 융합 미래자산경영: 무엇을 배우는가?</h2>
+            <p class="text-center text-lg -mt-4 mb-8">두 교수의 전문성이 결합된 강력한 융합 커리큘럼입니다. (각 과목은 16주 과정)</p>
+
+            <h3 class="subsection-title">Part 1. 미래 자산 도메인 (By. 박운선 교수)</h3>
+            <div class="table-responsive my-6 text-sm">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">과목명</th>
+                            <th class="w-2/3">핵심 내용 (학습 목표)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">ESG 부동산 경제학</td>
+                            <td class="italic">지속가능성(ESG)이 부동산 가치에 미치는 영향을 분석하고, 환경, 사회, 거버넌스를 고려한 새로운 부동산 투자 및 개발 패러다임을 연구합니다.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">프롭테크(PropTech) 부동산학</td>
+                            <td class="italic">AI와 빅데이터가 부동산 시장을 어떻게 변화시키는지 학습합니다. 프롭테크 플랫폼, 스마트 빌딩, 데이터 기반 가치 평가 등 최신 기술 동향을 분석합니다.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">디지털자산과 부동산금융론</td>
+                            <td class="italic">블록체인 기술과 부동산 금융의 결합을 탐구합니다. 부동산 STO(증권형 토큰), RWA(실물자산 토큰화), DeFi(탈중앙화 금융)의 원리와 시장 적용 사례를 분석합니다.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">미래자산 경영학</td>
+                            <td class="italic">전통적인 부동산을 넘어 금융자산, 문화자산, 디지털자산까지 포괄하는 융합적 자산 관리 전략을 수립하는 방법을 학습합니다.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="subsection-title">Part 2. AI 활용 및 전략 (By. 정진혁 교수)</h3>
+            <div class="table-responsive my-6 text-sm">
+                <table>
+                     <thead>
+                        <tr>
+                            <th class="w-1/3">과목명</th>
+                            <th class="w-2/3">핵심 내용 (학습 목표)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">AI 기초 활용 방법론<br>(AI 리터러시)</td>
+                            <td class="italic">코딩 없이 챗GPT 등 생성형 AI를 활용해 보고서를 작성하고, 시장 트렌드를 분석하며, 업무를 자동화하는 실용적인 'AI 활용 능력'을 배양합니다.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">글로벌 AI 비즈니스 트랜드</td>
+                            <td class="italic">AI가 금융, 유통, 제조, 문화를 어떻게 혁신하고 있는지 글로벌 기업 사례(아마존, 넷플릭스, 알리페이 등)를 통해 분석하고 미래 성장 전략을 도출합니다.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="subsection-title">Part 3. 융합 프로젝트 (Synergy Project)</h3>
+            <div class="highlight-box">
+                <h4 class="font-bold text-xl text-blue-700 mb-2">AI 활용 프로젝트 기반 학습 (AI-PBL)</h4>
+                <p>본 전공의 핵심입니다. 학생들은 자신의 실제 비즈니스 문제나 관심 주제를 선정합니다. (예: AI 기반 부동산 가치평가 모델 제안, 프롭테크 플랫폼 사업 기획, 디지털 자산 포트폴리오 전략)</p>
+                <p class="mt-4">두 교수의 지도 하에, <strong>AI를 활용하여 데이터를 분석하고, AI로 시뮬레이션을 수행하며,</strong> 최종적으로 가시적인 사업 계획서 또는 연구 보고서를 완성합니다. (석사는 Capstone, 박사는 논문으로 연계)</p>
+            </div>
+        </section>
+
+        <!-- Section 5: [NEW] About Caroline University -->
+        <section class="bg-white rounded-xl shadow-2xl p-6 md:p-12 mb-10">
+            <h2 class="section-title">캐롤라인대학교는 어떤 학교인가요?</h2>
+
+            <h3 class="subsection-title">5.1. 학교 소개</h3>
+            <p>캐롤라인대학교는 미국 캘리포니아주에 위치한 정규 사립대학교로, <strong>미국 유일의 100% 온라인 한국어 학위 과정</strong>을 제공하여 전 세계 한국인들에게 시공간의 제약 없는 고등 교육의 기회를 열어가고 있습니다.</p>
+            <p class="mt-4">단순한 학위 취득을 넘어, 기독교 정신을 바탕으로 한 실용 학문 중심의 교육을 통해 각 분야에서 선한 영향력을 발휘하는 글로벌 리더를 양성하는 것을 목표로 합니다. 미국 본교에서 운영하는 모든 과정을 동일하게 온라인으로 제공하며, 졸업 시 미국 본교와 동일한 정규 학위를 취득합니다.</p>
+            
+            <h3 class="subsection-title">5.2. 공신력 (Accreditation)</h3>
+            <p>캐롤라인대학교는 미국 연방 교육부(USDOE)와 고등 교육 인증 위원회(CHEA)가 공인하는 <strong>TRACS (Transnational Association of Christian Colleges and Schools)</strong>의 정식 인증을 받은 정규 대학입니다.</p>
+            <ul class="list-disc list-inside mt-4 bg-gray-50 p-6 rounded-lg">
+                <li><strong>미국 연방정부 공인:</strong> TRACS 인증 (U.S. Dept. of Education)</li>
+                <li><strong>한국연구재단(NRF) 등록:</strong> 전 세계 아포스티유 인증을 통해 한국에서도 정식 학위로 인정됩니다.</li>
+                <li><strong>F-1 비자(I-20) 발급:</strong> 미국 현지 유학(영어 과정)을 위한 SEVP 인증 기관입니다.</li>
+                <li><strong>캘리포니아 주정부 승인:</strong> BPPE (State of California) 승인</li>
+            </ul>
+            
+            <h3 class="subsection-title">5.3. 캐롤라인대학교의 핵심 경쟁력</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+                <div class="feature-card">
+                    <div class="feature-card-icon">1</div>
+                    <h4 class="font-bold text-xl text-blue-800 mb-2">공신력 (US.GOV)</h4>
+                    <p>미국 연방정부(TRACS) 공식 인증</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">2</div>
+                    <h4 class="font-bold text-xl text-blue-800 mb-2">글로벌 (Global)</h4>
+                    <p>한국연구재단(NRF) 등록, I-20 발급</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">3</div>
+                    <h4 class="font-bold text-xl text-blue-800 mb-2">혁신성 (100% Online)</h4>
+                    <p>미국 유일 100% 온라인 한국어 학위</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">4</div>
+                    <h4 class="font-bold text-xl text-blue-800 mb-2">효율성 (Fast-Track)</h4>
+                    <p>석사 1년, 박사 2년 단기 집중 과정</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">5</div>
+                    <h4 class="font-bold text-xl text-blue-800 mb-2">경제성 (Reasonable)</h4>
+                    <p>한국 대학원 수준의 합리적인 학비</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon" style="background-color: #fef9c3; color: #a16207;">★</div>
+                    <h4 class="font-bold text-xl text-yellow-800 mb-2">독보성 (Synergy)</h4>
+                    <p>자산(부동산)과 AI를 융합한 유일한 커리큘럼</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: [UPDATED] Admissions Guide -->
+        <section class="bg-gray-50 rounded-xl shadow-lg p-6 md:p-12 mb-10">
+            <h2 class="section-title">AI 융합 미래자산경영 전공 모집 요강</h2>
+            
+            <h3 class="subsection-title">6.1. 모집 과정 및 학위 (상세)</h3>
+            <p>본 전공은 지원자의 학력과 목표에 맞춰 체계적인 학위 과정을 제공합니다.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                <!-- BBA (학사) -->
+                <div class="recruitment-card">
+                    <div class="recruitment-card-header"><h4 class="font-bold text-xl text-blue-800">학사 (BBA)</h4></div>
+                    <div class="recruitment-card-content space-y-3">
+                        <p class="font-semibold">실무 역량을 갖춘 미국 학위 취득 과정</p>
+                        <p>전문학사 학위 소지자, 4년제 대학 중퇴자, 혹은 새로운 분야의 학사 학위가 필요한 분들을 위한 최적의 과정입니다.</p>
+                        <ul>
+                            <li><strong>대상:</strong> 전문대 졸업자, 4년제 중퇴자, 신규 학위 취득 희망자</li>
+                            <li><strong>기간:</strong> 2년 8개월 (1년 3학기, 총 120학점)</li>
+                            <li><strong>특징:</strong> 실무 중심의 AI 융합 비즈니스 기초 역량 배양</li>
+                            <li><strong>진로:</strong> 석/박사 과정 연계를 위한 견고한 학문적 기반 마련</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- MBA (석사) -->
+                <div class="recruitment-card border-2 border-blue-500"> <!-- Highlighted -->
+                    <div class="recruitment-card-header bg-blue-100"><h4 class="font-bold text-xl text-blue-800">석사 (MBA) <span class="text-sm font-normal text-red-500 ml-2">★핵심 과정</span></h4></div>
+                    <div class="recruitment-card-content space-y-3">
+                        <p class="font-semibold">AI를 활용한 비즈니스 혁신 리더 양성 과정</p>
+                        <p>가장 수요가 높은 핵심 과정으로, 논문 부담 없이 단기간에 실무 역량을 극대화하고 싶은 직장인 및 관리자에게 최적화되어 있습니다.</p>
+                        <ul>
+                            <li><strong>대상:</strong> 실무 경력자, 관리자, 예비 창업자, 공무원/공기업 재직자</li>
+                            <li><strong>기간:</strong> 1년 (3학기, 총 36학점)</li>
+                            <li><strong>특징:</strong> 논문 부담 없는 <strong class="text-blue-600">AI-PBL 기반 캡스톤 프로젝트</strong>로 졸업 (실전 사업/전략 기획서 완성)</li>
+                            <li><strong>진로:</strong> AI 자산관리 전문가, 프롭테크 기획자, 비즈니스 혁신 리더</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- DBA (박사) -->
+                <div class="recruitment-card">
+                    <div class="recruitment-card-header"><h4 class="font-bold text-xl text-blue-800">박사 (DBA)</h4></div>
+                    <div class="recruitment-card-content space-y-3">
+                        <p class="font-semibold">AI 융합 분야의 최고 전문가/연구원 양성</p>
+                        <p>AI와 미래자산경영을 융합한 독보적인 연구 주제로 해당 분야의 최고 권위자로 도약하고자 하는 분들을 위한 과정입니다.</p>
+                        <ul>
+                            <li><strong>대상:</strong> 최고 수준의 전문가, 교수, 연구원, 정책 입안자</li>
+                            <li><strong>기간:</strong> 2년 (6학기, 총 60학점)</li>
+                            <li><strong>특징:</strong> 학술지 등재 및 <strong class="text-blue-600">정식 학위 논문(영문)</strong>을 통한 학문적 기여</li>
+                            <li><strong>진로:</strong> 대학교수, 국책/민간 연구소 수석연구원, 최고경영자(CEO)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">6.2. 모집 시기</h3>
+            <div class="highlight-box text-center">
+                <p class="font-bold text-2xl text-blue-700">수시 모집 (상시 접수)</p>
+                <p class="text-lg mt-2">연 3회 개강: <strong>1월(봄학기), 5월(여름학기), 9월(가을학기)</strong></p>
+                <p class="mt-1">※ 학기 시작일과 관계없이 원서 접수는 상시 가능합니다.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: [UPDATED] Application Process -->
+        <section id="application-process" class="bg-white rounded-xl shadow-2xl p-6 md:p-12 mb-10">
+            <h2 class="section-title">간편한 온라인 지원 절차</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="subsection-title">7.1. 지원 서류 (준비 목록)</h3>
+                    <p>온라인 지원서(구글폼) 작성 시, 아래 서류를 스캔하여 파일로 업로드해야 합니다. 미리 준비해주세요.</p>
+                    <ul class="list-decimal list-outside ml-5 space-y-2 p-6 bg-gray-50 rounded-lg shadow-inner mt-4">
+                        <li><strong>입학 지원서 (본교 서식)</strong>
+                            <a href="https://drive.google.com/drive/folders/1fTjwB8hA3g3ZdJSUTMHxtX0Fm7pnV2Dk?usp=sharing" target="_blank" class="text-blue-600 font-medium hover:underline text-sm ml-2">[서식 다운로드]</a>
+                        </li>
+                        <li><strong>이력서 (CV)</strong> (자유 양식 / 한글 또는 영문)</li>
+                        <li><strong>최종학교 영문 졸업(예정) 증명서</strong></li>
+                        <li><strong>최종학교 영문 성적 증명서</strong></li>
+                        <li><strong>여권 사본</strong> (유효기간 6개월 이상)</li>
+                        <li><strong>증명사진 (파일)</strong> (jpg 또는 png)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="subsection-title">7.2. 온라인 지원 절차</h3>
+                    <div class="space-y-4 my-6 p-6 bg-gray-50 rounded-xl shadow-inner">
+                        <div class="flex-1 p-4 bg-gray-100 rounded-lg shadow">
+                            <h4 class="font-bold text-lg">1. 지원 서류 준비</h4>
+                            <p class="text-sm">왼쪽의 6가지 서류를 스캔 파일로 준비합니다.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-400 text-center">&darr;</div>
+                        <div class="flex-1 p-4 bg-green-100 rounded-lg shadow text-center">
+                            <h4 class="font-bold text-lg text-green-800">2. 온라인 지원서 제출 (구글폼)</h4>
+                            <p class="text-sm my-3">아래 버튼을 클릭하여 구글폼 지원서를 작성하고,<br>준비된 6가지 서류 파일을 '파일 업로드'란에 첨부하여 제출합니다.</p>
+                            <a href="https://forms.gle/6KCALVeSQiJ8fCJs7" target="_blank" class="cta-button cta-button-secondary">
+                                온라인 지원서 작성하기 (구글폼) &rarr;
+                            </a>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-400 text-center">&darr;</div>
+                        <div class="flex-1 p-4 bg-gray-100 rounded-lg shadow">
+                            <h4 class="font-bold text-lg">3. 서류 심사 및 면접</h4>
+                            <p class="text-sm">서류 심사 후, 박운선 교수님 또는 입학처에서 개별 연락을 드리며, 필요시 화상 면접이 진행될 수 있습니다.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-400 text-center">&darr;</div>
+                        <div class="flex-1 p-4 bg-blue-100 rounded-lg shadow">
+                            <h4 class="font-bold text-lg text-blue-800">4. 합격 통지 및 등록</h4>
+                            <p class="text-sm">최종 합격자에게 이메일로 합격 통지서와 등록금 고지서가 발송됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: [UPDATED] Contact (CTA) -->
+        <section id="contact" class="bg-gradient-to-b from-blue-700 to-blue-900 text-white rounded-xl shadow-2xl p-8 md:p-12 text-center">
+            <h2 class="text-4xl font-black text-white" style="font-family: 'Inter', sans-serif;">미래는 기다리지 않습니다.</h2>
+            <p class="text-xl text-blue-200 mt-4 mb-8">AI와 부동산, 두 마리 토끼를 잡을 마지막 기회!<br>지금 바로 'AI 융합 미래자산경영' 전공의 문을 두드리세요.</p>
+            
+            <div class="p-8 bg-white text-gray-800 rounded-lg shadow-xl max-w-lg mx-auto">
+                <img src="https://placehold.co/150x150/002D62/FFFFFF?text=Prof.Park" alt="박운선 교수" class="w-32 h-32 mx-auto mb-4 rounded-full border-4 border-blue-100 shadow-lg">
+                <p class="text-4xl font-bold my-3 text-blue-800">박운선 교수</p>
+                <p class="text-lg">AI 융합 미래자산경영 전공 주임교수</p>
+                
+                <div class="my-6 p-4 bg-gray-50 rounded-lg">
+                    <p class="text-lg font-semibold">궁금한 점이 있으신가요?</p>
+                    <h2 class="text-3xl font-bold my-2 text-gray-900">010-9105-3465</h2>
+                    <p class="text-lg font-semibold text-blue-700 break-all">landpws@hanmail.net</p>
+                    <p class="text-sm mt-2 text-gray-600">(이메일 문의 시 제목에 "AI 융합 미래자산경영 전공 문의"라고 적어주세요)</p>
+                </div>
+
+                <div class="mt-8">
+                    <p class="text-lg font-semibold mb-4">지원을 결정하셨나요?</p>
+                    <a href="https://forms.gle/6KCALVeSQiJ8fCJs7" target="_blank" class="cta-button cta-button-primary w-full text-lg">
+                        온라인 즉시 지원하기 (구글폼) &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 mt-16 py-12 px-8">
+        <div class="max-w-6xl mx-auto text-center md:text-left">
+            <!-- Footer content remains same -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">[미국 본교 정보]</h4>
+                    <p class="text-sm">Caroline University</p>
+                    <p class="text-sm">3660 Wilshire Blvd, Suite 320, Los Angeles, CA 90010</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">[공식 연락처]</h4>
+                    <p class="text-sm">대표 이메일: info@caroline.edu</p>
+                    <p class="text-sm">공식 웹사이트: <a href="https://caroline.edu/" class="text-blue-300 hover:underline">https://caroline.edu/</a></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">[학위 인증]</h4>
+                    <p class="text-sm">TRACS (U.S. Dept. of Education)</p>
+                    <p class="text-sm">BPPE (State of California)</p>
+                    <p class="text-sm">SEVP (I-20 / F-1 Visa)</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2025 Caroline University (AI 융합 미래자산경영 전공). All Rights Reserved.</p>
+                <p class="mt-1">본 페이지는 AI 융합 미래자산경영 전공 입학 정보 제공을 위해 제작된 안내서입니다.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
